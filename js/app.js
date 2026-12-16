@@ -32,7 +32,7 @@ import {
   escapeHtml,
   debounce,
   initializeUI
-} from './ui.js?v=motion-suite-final-6';
+} from './ui.js?v=premium-3d-motion-1';
 
 /* ================================
    GLOBAL STATE
