@@ -30,7 +30,8 @@ import {
   closeDropdown,
   toggleDropdown,
   escapeHtml,
-  debounce
+  debounce,
+  initializeUI
 } from './ui.js';
 
 /* ================================
@@ -87,6 +88,7 @@ const FALLBACK_EXCHANGE_RATES = {
    ================================ */
 
 async function initializeApp() {
+  initializeUI();
   console.log(
     '🚀 Initializing The Gadget Hub Store...'
   );
