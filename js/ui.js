@@ -529,23 +529,32 @@ export function setButtonLoading(button, loading) {
  * Setup scroll reveal animations
  */
 export function setupScrollAnimations() {
-  const revealElements = document.querySelectorAll('.reveal, .reveal-stagger, .reveal-left, .reveal-right, .reveal-scale');
-  if (revealElements.length === 0) return;
+  const revealElements = document.querySelectorAll('.section, .section-header, .feature-card');
+  if (!revealElements.length) return;
 
-  const observerOptions = { root: null, threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+  // Keep content visible if the browser does not support IntersectionObserver.
+  if (!('IntersectionObserver' in window)) return;
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
+        entry.target.classList.add('motion-visible');
         observer.unobserve(entry.target);
       }
     });
-  }, observerOptions);
+  }, {
+    root: null,
+    threshold: 0.08,
+    rootMargin: '0px 0px -30px 0px'
+  });
 
-  revealElements.forEach(element => observer.observe(element));
-  console.log(`✅ Scroll animations initialized for ${revealElements.length} elements`);
+  revealElements.forEach(element => {
+    element.classList.add('motion-reveal');
+    observer.observe(element);
+  });
+
+  console.log(`✅ Scroll reveal initialized for ${revealElements.length} elements`);
 }
-
 /* ================================
    SCROLL TO TOP
    ================================ */
