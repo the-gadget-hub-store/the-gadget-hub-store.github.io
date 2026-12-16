@@ -1353,3 +1353,73 @@ video {
     align-self: center !important;
   }
 }
+
+
+/* FINAL MOBILE CATEGORY TYPOGRAPHY FIX — keep complete words on clean lines */
+@media screen and (max-width: 767px) {
+  #featuredCategories #categoriesGrid > a.category-card .category-card-content {
+    display: grid !important;
+    grid-template-columns: 64px minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    align-items: center !important;
+    column-gap: 14px !important;
+    row-gap: 0 !important;
+    position: relative !important;
+    padding-right: 42px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #featuredCategories #categoriesGrid .category-copy {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    text-align: left !important;
+  }
+  #featuredCategories #categoriesGrid .category-name {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 6px !important;
+    font-size: 1rem !important;
+    line-height: 1.35 !important;
+    letter-spacing: normal !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: manual !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+  }
+  #featuredCategories #categoriesGrid .category-description {
+    display: -webkit-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: .78rem !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  #featuredCategories #categoriesGrid .category-count {
+    display: inline-flex !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+  }
+  #featuredCategories #categoriesGrid .category-card-arrow {
+    position: absolute !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    grid-column: auto !important;
+    justify-self: auto !important;
+    align-self: auto !important;
+  }
+}
