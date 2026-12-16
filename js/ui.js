@@ -110,10 +110,15 @@ export function toggleTheme() {
  */
 export function setupThemeToggle() {
   const themeToggle = document.getElementById('themeToggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', toggleTheme);
-    console.log('✅ Theme toggle button initialized');
-  }
+  if (!themeToggle) return;
+
+  // Assign one handler instead of accumulating click listeners.
+  themeToggle.onclick = (event) => {
+    event.preventDefault();
+    toggleTheme();
+  };
+
+  console.log('✅ Theme toggle button initialized (single handler)');
 }
 
 /* ================================
@@ -741,6 +746,12 @@ export function setupCardMicroInteractions() {
  * Initialize all UI components
  */
 export function initializeUI() {
+  if (window.__gadgetHubUIInitialized) {
+    console.log('ℹ️ UI already initialized; skipping duplicate setup');
+    return;
+  }
+  window.__gadgetHubUIInitialized = true;
+
   console.log('🎨 Initializing UI components...');
   
   initializeTheme();
