@@ -1578,3 +1578,84 @@ img.loaded {
   }
   .section-header .section-title::after { transform: none !important; }
 }
+
+
+/* ==========================================
+   VISIBLE MOTION ON ALL PAGES — INCLUDING TOUCH
+   ========================================== */
+@keyframes gadgetCardReveal {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.985); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes gadgetSectionReveal {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes gadgetSoftGlow {
+  0%, 100% { box-shadow: 0 5px 18px rgba(80, 120, 220, .08); }
+  50% { box-shadow: 0 10px 28px rgba(80, 120, 220, .18); }
+}
+.products-grid > .product-card:not(.skeleton-card),
+.categories-grid > .category-card,
+.feature-card,
+.deal-card {
+  animation: gadgetCardReveal .58s cubic-bezier(.2,.7,.25,1) both;
+}
+.products-grid > .product-card:not(.skeleton-card):nth-child(2),
+.categories-grid > .category-card:nth-child(2) { animation-delay: .07s; }
+.products-grid > .product-card:not(.skeleton-card):nth-child(3),
+.categories-grid > .category-card:nth-child(3) { animation-delay: .14s; }
+.products-grid > .product-card:not(.skeleton-card):nth-child(4),
+.categories-grid > .category-card:nth-child(4) { animation-delay: .21s; }
+.section-header,
+.page-header,
+.newsletter-content,
+.footer-section {
+  animation: gadgetSectionReveal .62s ease both;
+}
+.feature-card .feature-icon {
+  animation: featureIconBreathe 3.2s ease-in-out infinite;
+}
+.deal-card::before {
+  animation: dealOrbDrift 8s ease-in-out infinite;
+}
+.newsletter-content {
+  animation: gadgetSoftGlow 5s ease-in-out infinite;
+}
+@media (hover: none) and (pointer: coarse) {
+  .product-card:active,
+  .category-card:active,
+  .feature-card:active,
+  .deal-card:active {
+    transform: scale(.975);
+    transition: transform .16s ease-out, box-shadow .16s ease-out;
+    box-shadow: 0 12px 26px rgba(50, 90, 170, .18);
+  }
+}
+/* Honor reduced-motion settings with opacity-only fades, not spatial movement. */
+@media (prefers-reduced-motion: reduce) {
+  .products-grid > .product-card:not(.skeleton-card),
+  .categories-grid > .category-card,
+  .feature-card,
+  .deal-card,
+  .section-header,
+  .page-header,
+  .newsletter-content,
+  .footer-section {
+    animation-name: gadgetSectionReveal !important;
+    animation-duration: .45s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .motion-reveal {
+    transform: none !important;
+    transition: opacity .45s ease !important;
+  }
+  .motion-reveal.motion-visible {
+    transform: none !important;
+  }
+  .feature-card .feature-icon,
+  .deal-card::before,
+  .newsletter-content {
+    animation: none !important;
+  }
+}
