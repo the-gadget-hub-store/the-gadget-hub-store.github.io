@@ -757,9 +757,4 @@ export function initializeUI() {
   console.log('✅ UI initialization complete');
 }
 
-// Auto-initialize when DOM is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initializeUI);
-} else {
-  initializeUI();
-}
+// UI initialization is owned by app.js to prevent duplicate event listeners.
