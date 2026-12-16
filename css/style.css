@@ -1616,3 +1616,67 @@ a:focus-visible {
   background: var(--color-bg-elevated);
   color: var(--color-text-primary);
 }
+
+
+/* ================================
+   PREMIUM MULTI-TONE THEME FINISH
+   ================================ */
+:root {
+  --color-bg-primary: #0b1220;
+  --color-bg-secondary: #121f33;
+  --color-bg-tertiary: #1b2c45;
+  --color-bg-elevated: rgba(24, 42, 66, .82);
+  --color-bg-glass: rgba(12, 24, 42, .82);
+  --color-accent: #7c83ff;
+  --color-accent-hover: #686ff0;
+  --color-accent-light: rgba(124, 131, 255, .14);
+  --color-primary: #3988f7;
+  --color-primary-hover: #2874df;
+  --color-primary-light: rgba(57, 136, 247, .14);
+  --color-secondary: #a16cf5;
+  --color-secondary-hover: #8d55e5;
+  --color-secondary-light: rgba(161, 108, 245, .14);
+  --color-success: #24bd91;
+  --color-warning: #f2b84b;
+  --color-error: #ef6575;
+  --color-border: rgba(148, 178, 218, .16);
+  --color-border-hover: rgba(148, 178, 218, .32);
+}
+[data-theme="light"] {
+  --color-bg-primary: #f4f8ff;
+  --color-bg-secondary: #eaf1fb;
+  --color-bg-tertiary: #dfe9f7;
+  --color-bg-elevated: rgba(255, 255, 255, .88);
+  --color-bg-glass: rgba(255, 255, 255, .88);
+  --color-text-primary: #13233b;
+  --color-text-secondary: #344b69;
+  --color-text-tertiary: #637994;
+  --color-text-muted: #8295ad;
+  --color-accent: #5b63df;
+  --color-accent-hover: #4851c9;
+  --color-accent-light: rgba(91, 99, 223, .10);
+  --color-primary: #287fe8;
+  --color-primary-hover: #176bd0;
+  --color-primary-light: rgba(40, 127, 232, .10);
+  --color-secondary: #8756d8;
+  --color-secondary-hover: #7543c7;
+  --color-secondary-light: rgba(135, 86, 216, .10);
+  --color-success: #159b76;
+  --color-warning: #c9871b;
+  --color-error: #d94c60;
+  --color-border: rgba(49, 79, 120, .14);
+  --color-border-hover: rgba(49, 79, 120, .28);
+  --color-overlay: rgba(20, 39, 67, .48);
+}
+.product-card {
+  background: linear-gradient(155deg, var(--color-bg-glass), var(--color-bg-secondary));
+  border-color: var(--color-border);
+  box-shadow: 0 8px 24px rgba(4, 15, 32, .10);
+}
+[data-theme="light"] .product-card {
+  box-shadow: 0 8px 24px rgba(48, 82, 130, .09);
+}
+.category-card {
+  background: linear-gradient(145deg, var(--color-bg-glass), var(--color-bg-secondary));
+  border-color: var(--color-border);
+}
