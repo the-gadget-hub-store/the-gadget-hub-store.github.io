@@ -334,52 +334,46 @@ export function renderCategoryCard(
           categoryId
         )}`;
 
+  const categoryDescription =
+    category.description ||
+    'Explore the latest picks';
+
   return `
     <a
       href="${escapeHtml(categoryLink)}"
       class="category-card"
       data-category-id="${escapeHtml(categoryId)}"
+      aria-label="Explore ${escapeHtml(categoryName)}, ${productCount} products"
     >
+      <span class="category-card-glow" aria-hidden="true"></span>
       <div class="category-card-content">
-
         <div class="category-icon">
           ${
             imageUrl
               ? `
                 <img
-                  src="${escapeHtml(
-                    String(imageUrl)
-                  )}"
-                  alt="${escapeHtml(
-                    categoryName
-                  )}"
-                  style="
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    border-radius: var(--radius-xl);
-                  "
+                  src="${escapeHtml(String(imageUrl))}"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
                 >
               `
-              : renderCategoryIcon(
-                  iconName
-                )
+              : renderCategoryIcon(iconName)
           }
         </div>
-
-        <h3 class="category-name">
-          ${escapeHtml(categoryName)}
-        </h3>
-
-        <p class="category-count">
-          ${productCount}
-          ${
-            productCount === 1
-              ? 'Product'
-              : 'Products'
-          }
-        </p>
-
+        <div class="category-copy">
+          <h3 class="category-name">${escapeHtml(categoryName)}</h3>
+          <p class="category-description">${escapeHtml(categoryDescription)}</p>
+          <span class="category-count">
+            <span class="category-count-number">${productCount}</span>
+            <span>${productCount === 1 ? 'Product' : 'Products'}</span>
+          </span>
+        </div>
+        <span class="category-card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
       </div>
     </a>
   `;
