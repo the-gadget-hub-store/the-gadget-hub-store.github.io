@@ -1540,3 +1540,10 @@ video {
   }
   .product-image-container { aspect-ratio: 1 / 1; }
 }
+
+
+/* Slightly tighter feature tiles to keep all card families proportionate. */
+.feature-card { padding: 20px; }
+@media (max-width: 639px) {
+  .feature-card { padding: 16px; }
+}
