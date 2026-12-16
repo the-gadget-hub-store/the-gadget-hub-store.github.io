@@ -684,6 +684,8 @@ export async function renderCategoriesGrid(
     !Array.isArray(categories) ||
     categories.length === 0
   ) {
+    container.classList.remove('is-loading');
+    container.setAttribute('aria-busy', 'false');
     showEmptyState(
       container,
       'No categories found'
@@ -717,6 +719,8 @@ export async function renderCategoriesGrid(
         .join('');
 
     container.innerHTML = html;
+    container.classList.remove('is-loading');
+    container.setAttribute('aria-busy', 'false');
 
     console.log(
       `✅ Rendered ${categories.length} categories in ${containerId}`
