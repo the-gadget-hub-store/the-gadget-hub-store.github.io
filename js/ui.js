@@ -60,10 +60,28 @@ export function initializeTheme() {
  * @param {string} theme - 'dark' or 'light'
  */
 export function setTheme(theme) {
+  const safeTheme = theme === 'dark' ? 'dark' : 'light';
+
   try {
-    document.documentElement.setAttribute(THEME_ATTRIBUTE, theme);
-    localStorage.setItem(THEME_KEY, theme);
-    console.log('🎨 Theme set to:', theme);
+    // Keep the theme state on both the document root and body so
+    // CSS continues to apply consistently across mobile browsers.
+    document.documentElement.setAttribute(THEME_ATTRIBUTE, safeTheme);
+    if (document.body) {
+      document.body.setAttribute(THEME_ATTRIBUTE, safeTheme);
+    }
+
+    document.documentElement.classList.toggle('dark-theme', safeTheme === 'dark');
+    document.documentElement.classList.toggle('light-theme', safeTheme === 'light');
+
+    localStorage.setItem(THEME_KEY, safeTheme);
+
+    const toggle = document.getElementById('themeToggle');
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(safeTheme === 'dark'));
+      toggle.setAttribute('aria-label', safeTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+
+    console.log('🎨 Theme set to:', safeTheme);
   } catch (error) {
     console.error('Error setting theme:', error);
   }
@@ -722,7 +740,7 @@ export function initializeUI() {
   setupNavScroll();
   setupSearchModal();
   setupScrollAnimations();
-  setupProductTilt();
+  // Product tilt is intentionally not initialized until its implementation is present.
   setupScrollToTop();
   setupOutsideClickHandler();
   setupCardMicroInteractions();
