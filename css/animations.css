@@ -1463,3 +1463,118 @@ img.loaded {
   .hero-gradient::before,
   .hero-gradient::after { animation: none !important; }
 }
+
+
+/* ==========================================
+   PREMIUM MOTION SYSTEM — NON-HERO SECTIONS
+   ========================================== */
+@keyframes featureIconBreathe {
+  0%, 100% { filter: drop-shadow(0 3px 5px rgba(99,102,241,.08)); }
+  50% { filter: drop-shadow(0 7px 11px rgba(99,102,241,.22)); }
+}
+@keyframes dealOrbDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-12px, 10px, 0) scale(1.08); }
+}
+@keyframes cardSheenSweep {
+  0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  18% { opacity: .38; }
+  58% { opacity: .12; }
+  100% { transform: translateX(170%) skewX(-18deg); opacity: 0; }
+}
+@keyframes titleUnderlineIn {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+@keyframes newsletterGlowPulse {
+  0%, 100% { opacity: .18; transform: scale(.96); }
+  50% { opacity: .42; transform: scale(1.04); }
+}
+.feature-card .feature-icon svg {
+  animation: featureIconBreathe 4.8s ease-in-out infinite;
+}
+.feature-card:nth-child(2) .feature-icon svg { animation-delay: .45s; }
+.feature-card:nth-child(3) .feature-icon svg { animation-delay: .9s; }
+.feature-card:nth-child(4) .feature-icon svg { animation-delay: 1.35s; }
+.section-header .section-title::after {
+  content: "";
+  display: block;
+  width: clamp(42px, 7vw, 76px);
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+  transform: scaleX(0);
+  transition: transform .65s cubic-bezier(.2,.7,.25,1);
+}
+.section-header.motion-visible .section-title::after {
+  transform: scaleX(1);
+}
+.deal-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.deal-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  top: -105px;
+  right: -70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-light), transparent 70%);
+  filter: blur(8px);
+  animation: dealOrbDrift 9s ease-in-out infinite;
+  pointer-events: none;
+}
+.newsletter-content {
+  position: relative;
+  isolation: isolate;
+}
+.newsletter-content::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 50%, var(--color-accent-light), transparent 72%);
+  filter: blur(20px);
+  animation: newsletterGlowPulse 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.product-card {
+  position: relative;
+}
+.product-card::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -35%;
+  bottom: -35%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover::after {
+    animation: cardSheenSweep .85s ease-out both;
+  }
+}
+.social-link {
+  transform-style: preserve-3d;
+  transition: transform .28s cubic-bezier(.2,.7,.25,1), box-shadow .28s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-card .feature-icon svg,
+  .deal-card::before,
+  .newsletter-content::after,
+  .product-card:hover::after {
+    animation: none !important;
+  }
+  .section-header .section-title::after { transform: none !important; }
+}
