@@ -32,7 +32,7 @@ import {
   escapeHtml,
   debounce,
   initializeUI
-} from './ui.js';
+} from './ui.js?v=theme-single-handler-5';
 
 /* ================================
    GLOBAL STATE
