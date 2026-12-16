@@ -30,8 +30,9 @@ import {
   closeDropdown,
   toggleDropdown,
   escapeHtml,
-  debounce
-} from './ui.js';
+  debounce,
+  initializeUI
+} from './ui.js?v=premium-3d-motion-1';
 
 /* ================================
    GLOBAL STATE
@@ -87,6 +88,7 @@ const FALLBACK_EXCHANGE_RATES = {
    ================================ */
 
 async function initializeApp() {
+  initializeUI();
   console.log(
     '🚀 Initializing The Gadget Hub Store...'
   );
