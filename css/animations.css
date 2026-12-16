@@ -1171,3 +1171,101 @@ img.loaded {
   --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
   --ease-elastic: cubic-bezier(0.68, -0.75, 0.265, 1.75);
 }
+
+
+/* ================================
+   LOW-COST PREMIUM CARD INTERACTIONS
+   ================================ */
+.product-card,
+.category-card {
+  transform: perspective(900px) translateZ(0);
+  transition: transform 260ms cubic-bezier(.2,.75,.25,1),
+              box-shadow 260ms ease,
+              border-color 260ms ease,
+              background-color 260ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    transform: perspective(900px) translateY(-5px) rotateX(1.2deg);
+    box-shadow: 0 18px 36px rgba(4, 15, 32, .18);
+  }
+  .category-card:hover {
+    transform: perspective(900px) translateY(-5px) rotateX(2deg);
+    box-shadow: 0 16px 30px rgba(4, 15, 32, .16);
+  }
+  .product-card:hover .product-image {
+    transform: scale(1.055);
+  }
+}
+.product-image,
+.category-icon img {
+  transition: transform 420ms cubic-bezier(.2,.75,.25,1);
+}
+.product-card.is-pressed,
+.category-card.is-pressed,
+.btn.is-pressed,
+.nav-icon-btn.is-pressed {
+  transform: scale(.975);
+  filter: brightness(1.06);
+}
+.product-card,
+.category-card,
+.btn,
+.nav-icon-btn {
+  -webkit-tap-highlight-color: transparent;
+}
+.skeleton-card,
+.category-skeleton-card {
+  min-width: 0;
+  min-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(145deg, var(--color-bg-glass), var(--color-bg-secondary));
+}
+.category-skeleton-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.category-skeleton-icon {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+}
+.category-skeleton-line {
+  width: 62%;
+  height: 13px;
+}
+.category-skeleton-small {
+  width: 38%;
+  height: 10px;
+}
+.products-grid.is-loading,
+.categories-grid.is-loading {
+  align-items: stretch;
+}
+.product-card,
+.category-card,
+.skeleton-card,
+.category-skeleton-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 320px;
+}
+@media (hover: none) and (pointer: coarse) {
+  .product-card:hover,
+  .category-card:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .category-card,
+  .product-image,
+  .category-icon img,
+  .btn {
+    transition: none !important;
+  }
+}
