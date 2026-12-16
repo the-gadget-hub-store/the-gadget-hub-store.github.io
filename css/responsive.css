@@ -1123,3 +1123,41 @@ video {
     transform: scale(.975);
   }
 }
+
+
+/* Match homepage category skeletons to the final card geometry */
+.featured-categories .category-skeleton-card {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 20px 16px;
+  border-radius: 20px;
+}
+.featured-categories .category-skeleton-icon {
+  width: 66px;
+  height: 66px;
+  aspect-ratio: auto;
+  border-radius: 18px;
+}
+.featured-categories .category-skeleton-line {
+  width: 76%;
+  height: 14px;
+}
+.featured-categories .category-skeleton-small {
+  width: 48%;
+  height: 10px;
+}
+@media (max-width: 639px) {
+  .featured-categories .category-skeleton-card {
+    min-height: 190px;
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .featured-categories .category-skeleton-icon {
+    width: 54px;
+    height: 54px;
+  }
+}
