@@ -1458,7 +1458,29 @@ video {
     height: 56px;
   }
   .featured-categories .category-card { min-height: 194px; }
-  .featured-categories .category-skeleton-card { min-height: 194px; }
+  .featured-categories .category-skeleton-card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    min-height: 116px;
+    padding: 14px;
+    gap: 7px 14px;
+  }
+  .featured-categories .category-skeleton-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 64px;
+    height: 64px;
+  }
+  .featured-categories .category-skeleton-line {
+    grid-column: 2;
+    width: 76%;
+  }
+  .featured-categories .category-skeleton-small {
+    grid-column: 2;
+    width: 48%;
+  }
 }
 /* Preserve the previously corrected one-row mobile featured-category layout. */
 @media (max-width: 767px) {
