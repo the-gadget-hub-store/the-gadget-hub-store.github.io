@@ -1369,3 +1369,111 @@ img.loaded {
     box-shadow: none;
   }
 }
+
+
+/* =========================================================
+   SIGNATURE MOTION SYSTEM — LIGHTWEIGHT, MOBILE-AWARE
+   ========================================================= */
+.hero-visual { isolation: isolate; pointer-events: none; }
+.hero-visual::before,
+.hero-visual::after {
+  content: ""; position: absolute; pointer-events: none; z-index: 0;
+  border-radius: 46% 54% 63% 37% / 43% 42% 58% 57%;
+  filter: blur(1px); opacity: .52;
+}
+.hero-visual::before {
+  width: clamp(190px, 38vw, 420px); height: clamp(190px, 38vw, 420px);
+  top: 12%; right: 7%;
+  background:
+    radial-gradient(circle at 28% 30%, rgba(125,145,255,.30), transparent 38%),
+    radial-gradient(circle at 70% 68%, rgba(165,104,245,.22), transparent 48%),
+    rgba(75,115,210,.045);
+  border: 1px solid rgba(150,170,255,.14);
+  animation: blobMorph 15s ease-in-out infinite alternate, blobDrift 12s ease-in-out infinite;
+}
+.hero-visual::after {
+  width: clamp(130px, 25vw, 280px); height: clamp(130px, 25vw, 280px);
+  bottom: 4%; left: 9%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(69,180,255,.25), transparent 42%),
+    radial-gradient(circle at 68% 65%, rgba(155,105,255,.20), transparent 50%);
+  animation: blobMorph 18s ease-in-out infinite alternate-reverse, blobDrift 14s ease-in-out infinite reverse;
+}
+@keyframes blobMorph {
+  0% { border-radius: 46% 54% 63% 37% / 43% 42% 58% 57%; }
+  50% { border-radius: 63% 37% 42% 58% / 56% 63% 37% 44%; }
+  100% { border-radius: 35% 65% 54% 46% / 38% 48% 52% 62%; }
+}
+@keyframes blobDrift {
+  0%,100% { translate: 0 0; }
+  50% { translate: 14px -18px; }
+}
+/* Fine particle field: CSS gradients instead of a costly canvas/WebGL loop. */
+.hero-gradient {
+  background:
+    radial-gradient(circle, rgba(99,102,241,.17), rgba(139,92,246,.09) 36%, transparent 70%),
+    radial-gradient(2px 2px at 18% 28%, rgba(190,205,255,.62) 98%, transparent),
+    radial-gradient(2px 2px at 78% 22%, rgba(190,205,255,.48) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 66% 76%, rgba(190,205,255,.52) 98%, transparent),
+    radial-gradient(2px 2px at 32% 82%, rgba(190,205,255,.42) 98%, transparent);
+  background-size: auto, 170px 150px, 210px 180px, 190px 170px, 230px 190px;
+  opacity: .95;
+}
+.hero-title {
+  text-shadow: 0 8px 34px rgba(99,102,241,.12);
+  animation: titleFloatIn .9s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes titleFloatIn {
+  from { opacity: 0; transform: translateY(22px) scale(.985); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+/* Scroll reveal is opt-in via JS; content remains visible if JS/observer is unavailable. */
+.motion-reveal { opacity: 0; transform: translate3d(0,26px,0); transition: opacity .72s ease, transform .72s cubic-bezier(.2,.75,.25,1); }
+.motion-reveal.motion-visible { opacity: 1; transform: translate3d(0,0,0); }
+.motion-reveal.motion-left { transform: translate3d(-24px,0,0); }
+.motion-reveal.motion-left.motion-visible { transform: translate3d(0,0,0); }
+.motion-reveal.motion-scale { transform: translate3d(0,16px,0) scale(.975); }
+.motion-reveal.motion-scale.motion-visible { transform: translate3d(0,0,0) scale(1); }
+/* Glass surfaces and subtle isometric depth. */
+.deal-card, .newsletter-content, .feature-card, .ad-container {
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+.deal-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(105,125,255,.13), rgba(155,105,245,.09), var(--color-bg-glass));
+  box-shadow: 0 22px 55px rgba(5,18,42,.13), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.deal-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.08) 48%, transparent 72%);
+  transform: translateX(-120%); animation: glassSweep 9s ease-in-out infinite;
+}
+@keyframes glassSweep { 0%,68%,100% { transform: translateX(-120%); } 84% { transform: translateX(120%); } }
+.feature-card {
+  transform: perspective(900px) rotateX(1.5deg) rotateY(-1deg);
+  box-shadow: 0 14px 30px rgba(5,18,42,.10), inset 0 1px 0 rgba(255,255,255,.12);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover { transform: perspective(900px) translateY(-7px) rotateX(4deg) rotateY(-3deg); box-shadow: 0 22px 42px rgba(5,18,42,.17); }
+  .product-card.tilt-active { transition: box-shadow .18s ease; }
+}
+.product-card.tilt-active { transform: perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-3px); }
+.product-card.tilt-active .product-image { transform: scale(1.035) translateZ(12px); }
+.category-card .category-card-arrow { transition: transform .28s ease, background-color .28s ease; }
+/* Gentle floating accents, never placed over interactive content. */
+.hero-cta .btn:nth-child(2) { animation: buttonBob 5.5s ease-in-out 1s infinite; }
+@keyframes buttonBob { 0%,88%,100% { translate: 0 0; } 94% { translate: 0 -3px; } }
+@media (max-width: 767px) {
+  .hero-visual::before { right: -10%; top: 10%; opacity: .36; }
+  .hero-visual::after { left: -12%; bottom: 8%; opacity: .30; }
+  .feature-card { transform: none; }
+  .motion-reveal { transform: translate3d(0,16px,0); }
+  .product-card.tilt-active { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual::before, .hero-visual::after, .hero-title, .hero-cta .btn:nth-child(2), .deal-card::before { animation: none !important; }
+  .motion-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .feature-card, .product-card.tilt-active { transform: none !important; }
+}
