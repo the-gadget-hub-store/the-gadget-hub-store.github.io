@@ -826,7 +826,7 @@ export function initializeUI() {
   setupNavScroll();
   setupSearchModal();
   setupScrollAnimations();
-  setupProductTilt();
+  setupProductTilt();\n  setupAmbientMotion();
   setupScrollToTop();
   setupOutsideClickHandler();
   setupCardMicroInteractions();
