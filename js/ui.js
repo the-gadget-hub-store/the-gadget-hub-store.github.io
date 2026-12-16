@@ -408,11 +408,36 @@ export function setupSearchModal() {
 export function showLoading(element, message = 'Loading...') {
   const el = typeof element === 'string' ? document.getElementById(element) : element;
   if (!el) return;
-  
+
+  const isProductGrid = el.classList.contains('products-grid');
+  const isCategoryGrid = el.classList.contains('categories-grid');
+  if (isProductGrid || isCategoryGrid) {
+    const count = window.matchMedia('(max-width: 639px)').matches ? 4 : 8;
+    el.classList.add('is-loading');
+    el.setAttribute('aria-busy', 'true');
+    el.innerHTML = Array.from({ length: count }, () => isProductGrid
+      ? `<article class="product-card skeleton-card" aria-hidden="true">
+          <div class="skeleton-image skeleton-shimmer"></div>
+          <div class="skeleton-card-content">
+            <div class="skeleton skeleton-category"></div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-text"></div>
+            <div class="skeleton skeleton-rating"></div>
+            <div class="skeleton skeleton-price"></div>
+            <div class="skeleton skeleton-button"></div>
+          </div>
+        </article>`
+      : `<div class="category-skeleton-card" aria-hidden="true">
+          <div class="skeleton category-skeleton-icon"></div>
+          <div class="skeleton category-skeleton-line"></div>
+          <div class="skeleton category-skeleton-small"></div>
+        </div>`).join('');
+    return;
+  }
+
   el.innerHTML = `
-    <div class="products-loading">
-      <div class="spinner"></div>
-      <p>${escapeHtml(message)}</p>
+    <div class="products-loading" role="status" aria-label="${escapeHtml(message)}">
+      <div class="skeleton skeleton-text" style="width: 45%; height: 14px;"></div>
     </div>
   `;
 }
@@ -650,6 +675,44 @@ export function setupOutsideClickHandler() {
   });
 }
 
+
+/* ================================
+   CARD TOUCH / POINTER FEEDBACK
+   ================================ */
+export function setupCardMicroInteractions() {
+  if (window.__gadgetCardInteractionsReady) return;
+  window.__gadgetCardInteractionsReady = true;
+
+  const selector = '.product-card, .category-card, .btn, .nav-icon-btn';
+  let activeTarget = null;
+
+  const release = () => {
+    if (!activeTarget) return;
+    activeTarget.classList.remove('is-pressed');
+    activeTarget = null;
+  };
+
+  document.addEventListener('pointerdown', (event) => {
+    const target = event.target.closest(selector);
+    if (!target || event.pointerType === 'mouse') return;
+    release();
+    activeTarget = target;
+    target.classList.add('is-pressed');
+  }, { passive: true });
+
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((type) => {
+    document.addEventListener(type, release, { passive: true });
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest(selector);
+    if (!target || !('vibrate' in navigator)) return;
+    if (target.matches('.product-favorite, .btn, .nav-icon-btn')) {
+      try { navigator.vibrate(8); } catch (error) { /* vibration is optional */ }
+    }
+  }, { passive: true });
+}
+
 /* ================================
    INITIALIZATION
    ================================ */
@@ -668,6 +731,7 @@ export function initializeUI() {
   setupScrollAnimations();
   setupScrollToTop();
   setupOutsideClickHandler();
+  setupCardMicroInteractions();
   
   console.log('✅ UI initialization complete');
 }
