@@ -534,31 +534,97 @@ export function setButtonLoading(button, loading) {
  * Setup scroll reveal animations
  */
 export function setupScrollAnimations() {
-  const revealElements = document.querySelectorAll('.section, .section-header, .feature-card');
-  if (!revealElements.length) return;
+  if (window.__gadgetHubScrollRevealReady) return;
+  window.__gadgetHubScrollRevealReady = true;
 
-  // Keep content visible if the browser does not support IntersectionObserver.
+  const selector = [
+    '.section',
+    '.section-header',
+    '.page-header',
+    '.feature-card',
+    '.deal-card',
+    '.newsletter-content',
+    '.social-link',
+    '.footer-section',
+    '.products-grid > .product-card:not(.skeleton-card)',
+    '.categories-grid > .category-card'
+  ].join(', ');
+
   if (!('IntersectionObserver' in window)) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('motion-visible');
-        observer.unobserve(entry.target);
-      }
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('motion-visible');
+      revealObserver.unobserve(entry.target);
     });
   }, {
     root: null,
-    threshold: 0.08,
-    rootMargin: '0px 0px -30px 0px'
+    threshold: 0.06,
+    rootMargin: '0px 0px -24px 0px'
   });
 
-  revealElements.forEach(element => {
+  const reveal = (element) => {
+    if (!(element instanceof Element) || element.classList.contains('motion-reveal')) return;
     element.classList.add('motion-reveal');
-    observer.observe(element);
-  });
+    revealObserver.observe(element);
+  };
 
-  console.log(`✅ Scroll reveal initialized for ${revealElements.length} elements`);
+  document.querySelectorAll(selector).forEach(reveal);
+
+  // Product/category cards are rendered asynchronously from Firebase.
+  // Observe newly inserted cards as well as the initial page content.
+  if ('MutationObserver' in window && document.body) {
+    const contentObserver = new MutationObserver((records) => {
+      records.forEach((record) => {
+        record.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) return;
+          if (node.matches(selector)) reveal(node);
+          node.querySelectorAll(selector).forEach(reveal);
+        });
+      });
+    });
+    contentObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  console.log('✅ Scroll reveal initialized for page sections and dynamic cards');
+}
+
+/**
+ * Subtle pointer-driven 3D tilt for cards.
+ * Desktop mouse only; touch devices keep their lightweight press feedback.
+ */
+export function setupProductTilt() {
+  if (window.__gadgetHubProductTiltReady) return;
+  window.__gadgetHubProductTiltReady = true;
+
+  const selector = '.product-card, .category-card, .feature-card, .deal-card';
+
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const card = event.target.closest(selector);
+    if (!card) return;
+
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const rotateY = ((x - 0.5) * 7).toFixed(2);
+    const rotateX = ((0.5 - y) * 6).toFixed(2);
+
+    card.style.setProperty('--tilt-x', rotateX + 'deg');
+    card.style.setProperty('--tilt-y', rotateY + 'deg');
+    card.classList.add('is-tilting');
+  }, { passive: true });
+
+  document.addEventListener('pointerout', (event) => {
+    const card = event.target.closest(selector);
+    if (!card || (event.relatedTarget && card.contains(event.relatedTarget))) return;
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+    card.classList.remove('is-tilting');
+  }, { passive: true });
 }
 /* ================================
    SCROLL TO TOP
@@ -760,7 +826,7 @@ export function initializeUI() {
   setupNavScroll();
   setupSearchModal();
   setupScrollAnimations();
-  // Product tilt is intentionally not initialized until its implementation is present.
+  setupProductTilt();
   setupScrollToTop();
   setupOutsideClickHandler();
   setupCardMicroInteractions();
