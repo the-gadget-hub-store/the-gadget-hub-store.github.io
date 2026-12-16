@@ -1672,3 +1672,22 @@ video {
     font-size: .72rem !important;
   }
 }
+
+/* FINAL FIX — prevent product cards and their information panels from
+   stretching vertically to match the tallest card in a grid row. */
+.products-grid {
+  align-items: start !important;
+  grid-auto-rows: max-content !important;
+}
+.products-grid > .product-card {
+  align-self: start !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.products-grid > .product-card > .product-content {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+}
+.products-grid > .product-card .product-actions {
+  margin-top: 0 !important;
+}
