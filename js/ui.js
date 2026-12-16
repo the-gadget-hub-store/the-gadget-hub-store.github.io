@@ -511,30 +511,100 @@ export function setButtonLoading(button, loading) {
  * Setup scroll reveal animations
  */
 export function setupScrollAnimations() {
-  const revealElements = document.querySelectorAll('.reveal, .reveal-stagger, .reveal-left, .reveal-right, .reveal-scale');
-  
-  if (revealElements.length === 0) return;
-  
-  const observerOptions = {
-    root: null,
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const candidates = document.querySelectorAll(
+    '.section-header, .trending-products, .trending-collection, .featured-deal, .why-shop, .newsletter, .social-section, .feature-card, .deal-card, .newsletter-content'
+  );
+
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('motion-visible');
         observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.10, rootMargin: '0px 0px -35px 0px' });
+
+    candidates.forEach((element, index) => {
+      if (element.classList.contains('section-header') || element.classList.contains('feature-card')) {
+        element.classList.add('motion-reveal');
+        if (element.classList.contains('feature-card') && index % 2) element.classList.add('motion-scale');
+        observer.observe(element);
+      } else if (!element.classList.contains('deal-card') && !element.classList.contains('newsletter-content')) {
+        element.classList.add('motion-reveal');
+        observer.observe(element);
       }
     });
-  }, observerOptions);
-  
-  revealElements.forEach(element => observer.observe(element));
-  
-  console.log(`✅ Scroll animations initialized for ${revealElements.length} elements`);
+  }
+
+  // Observe cards added later by Firebase without repeatedly scanning the page.
+  const cardObserver = (!reduceMotion && 'IntersectionObserver' in window)
+    ? new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('motion-visible');
+          cardObserver.unobserve(entry.target);
+        }
+      }), { threshold: 0.08, rootMargin: '0px 0px -25px 0px' })
+    : null;
+
+  const observeProductCards = (root = document) => {
+    root.querySelectorAll?.('.product-card:not(.skeleton-card)').forEach((card) => {
+      if (card.dataset.motionObserved) return;
+      card.dataset.motionObserved = 'true';
+      if (cardObserver) {
+        card.classList.add('motion-reveal');
+        cardObserver.observe(card);
+      }
+    });
+  };
+  observeProductCards();
+  if ('MutationObserver' in window) {
+    const grids = document.querySelectorAll('.products-grid');
+    grids.forEach((grid) => new MutationObserver(() => observeProductCards(grid))
+      .observe(grid, { childList: true }));
+  }
 }
 
+/* ================================
+   LOW-COST PRODUCT TILT INTERACTION
+   ================================ */
+function setupProductTilt() {
+  if (window.__gadgetProductTiltReady) return;
+  window.__gadgetProductTiltReady = true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  let activeCard = null;
+  document.addEventListener('pointermove', (event) => {
+    const card = event.target.closest('.product-card:not(.skeleton-card)');
+    if (!card) {
+      if (activeCard) {
+        activeCard.classList.remove('tilt-active');
+        activeCard.style.removeProperty('--tilt-x');
+        activeCard.style.removeProperty('--tilt-y');
+        activeCard = null;
+      }
+      return;
+    }
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    if (activeCard && activeCard !== card) activeCard.classList.remove('tilt-active');
+    activeCard = card;
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    card.style.setProperty('--tilt-x', ((x - .5) * 5).toFixed(2) + 'deg');
+    card.style.setProperty('--tilt-y', ((.5 - y) * 5).toFixed(2) + 'deg');
+    card.classList.add('tilt-active');
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    if (!activeCard) return;
+    activeCard.classList.remove('tilt-active');
+    activeCard.style.removeProperty('--tilt-x');
+    activeCard.style.removeProperty('--tilt-y');
+    activeCard = null;
+  }, true);
+}
 /* ================================
    SCROLL TO TOP
    ================================ */
@@ -729,6 +799,7 @@ export function initializeUI() {
   setupNavScroll();
   setupSearchModal();
   setupScrollAnimations();
+  setupProductTilt();
   setupScrollToTop();
   setupOutsideClickHandler();
   setupCardMicroInteractions();
