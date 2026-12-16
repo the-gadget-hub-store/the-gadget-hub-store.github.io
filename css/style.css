@@ -1680,3 +1680,44 @@ a:focus-visible {
   background: linear-gradient(145deg, var(--color-bg-glass), var(--color-bg-secondary));
   border-color: var(--color-border);
 }
+
+
+/* Reliable theme application across the document root and body */
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  --color-bg-primary: #0b1220;
+  --color-bg-secondary: #121f33;
+  --color-bg-tertiary: #1b2c45;
+  --color-bg-elevated: rgba(24, 42, 66, .82);
+  --color-bg-glass: rgba(12, 24, 42, .82);
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-border: rgba(148, 178, 218, .16);
+  --color-border-hover: rgba(148, 178, 218, .32);
+}
+html[data-theme="light"],
+body[data-theme="light"] {
+  --color-bg-primary: #f4f8ff;
+  --color-bg-secondary: #eaf1fb;
+  --color-bg-tertiary: #dfe9f7;
+  --color-bg-elevated: rgba(255, 255, 255, .88);
+  --color-bg-glass: rgba(255, 255, 255, .88);
+  --color-text-primary: #13233b;
+  --color-text-secondary: #344b69;
+  --color-text-tertiary: #637994;
+  --color-text-muted: #8295ad;
+  --color-border: rgba(49, 79, 120, .14);
+  --color-border-hover: rgba(49, 79, 120, .28);
+}
+html[data-theme="dark"] body,
+body[data-theme="dark"] {
+  background-color: #0b1220;
+  color: #f1f5f9;
+}
+html[data-theme="light"] body,
+body[data-theme="light"] {
+  background-color: #f4f8ff;
+  color: #13233b;
+}
