@@ -805,6 +805,36 @@ export function setupCardMicroInteractions() {
 }
 
 /* ================================
+   AMBIENT 3D POINTER DEPTH
+   ================================ */
+export function setupAmbientMotion() {
+  if (window.__gadgetHubAmbientMotionReady) return;
+  window.__gadgetHubAmbientMotionReady = true;
+  const visual = document.querySelector('.hero .hero-visual');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && visual && finePointer) {
+    let frame = 0, px = 0, py = 0;
+    visual.addEventListener('pointermove', (event) => {
+      const rect = visual.getBoundingClientRect();
+      px = ((event.clientX - rect.left) / Math.max(rect.width, 1) - .5) * 18;
+      py = ((event.clientY - rect.top) / Math.max(rect.height, 1) - .5) * 18;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        visual.style.setProperty('--ambient-x', px.toFixed(1) + 'px');
+        visual.style.setProperty('--ambient-y', py.toFixed(1) + 'px');
+        frame = 0;
+      });
+    }, { passive: true });
+    visual.addEventListener('pointerleave', () => {
+      visual.style.setProperty('--ambient-x', '0px');
+      visual.style.setProperty('--ambient-y', '0px');
+    }, { passive: true });
+  }
+  console.log('✨ Ambient 3D motion initialized');
+}
+
+/* ================================
    INITIALIZATION
    ================================ */
 
@@ -826,7 +856,8 @@ export function initializeUI() {
   setupNavScroll();
   setupSearchModal();
   setupScrollAnimations();
-  setupProductTilt();\n  setupAmbientMotion();
+  setupProductTilt();
+  setupAmbientMotion();
   setupScrollToTop();
   setupOutsideClickHandler();
   setupCardMicroInteractions();
